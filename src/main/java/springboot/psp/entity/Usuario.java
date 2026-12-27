@@ -1,24 +1,27 @@
 package springboot.psp.entity;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToMany;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 
 @Entity
-public class Usuario extends Actor{
+public class Usuario extends Actor {
 
-	@OneToMany
-	private List<Solicitud> solicitudes;
+	@OneToMany(mappedBy = "usuario")
+	private List<Solicitud> solicitudes = new ArrayList<>();
 
-	public Usuario(@NotBlank String nombreUsuario, @NotBlank String nombre, @NotBlank String apellidos,
-			@NotNull LocalDate fechaNacimiento, String fotografia, @NotBlank String correo, @NotBlank String contrasena,
-			List<Solicitud> solicitudes) {
+	public Usuario() {
+		super();
+		setRol(Rol.USUARIO);
+	}
+
+	public Usuario(String nombreUsuario, String nombre, String apellidos, LocalDate fechaNacimiento, String fotografia,
+			String correo, String contrasena) {
 		super(nombreUsuario, nombre, apellidos, fechaNacimiento, fotografia, correo, contrasena);
-		this.solicitudes = solicitudes;
+		setRol(Rol.USUARIO);
 	}
 
 	public List<Solicitud> getSolicitudes() {
@@ -28,7 +31,4 @@ public class Usuario extends Actor{
 	public void setSolicitudes(List<Solicitud> solicitudes) {
 		this.solicitudes = solicitudes;
 	}
-	
-	
-	
 }

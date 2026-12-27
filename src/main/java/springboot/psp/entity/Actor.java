@@ -2,14 +2,20 @@ package springboot.psp.entity;
 
 import java.time.LocalDate;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 
 @Entity
 public class Actor extends DomainEntity {
-    
+	@NotNull
+	@Enumerated(EnumType.STRING)
+	private Rol rol;
     @NotBlank
     private String nombreUsuario;
     
@@ -29,6 +35,7 @@ public class Actor extends DomainEntity {
     private String correo;
     
     @NotBlank
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String contrasena;
 
     public Actor(@NotBlank String nombreUsuario, @NotBlank String nombre, @NotBlank String apellidos, 
@@ -101,4 +108,13 @@ public class Actor extends DomainEntity {
     public void setContrasena(String contrasena) {
         this.contrasena = contrasena;
     }
+
+	public Rol getRol() {
+		return rol;
+	}
+
+	public void setRol(Rol rol) {
+		this.rol = rol;
+	}
+    
 }
