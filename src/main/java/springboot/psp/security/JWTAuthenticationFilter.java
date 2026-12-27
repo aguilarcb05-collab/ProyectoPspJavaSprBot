@@ -20,20 +20,24 @@ import springboot.psp.service.ActorService;
 public class JWTAuthenticationFilter extends OncePerRequestFilter {
 	@Autowired
 	private ActorService actorService;
-	
+
 	@Autowired
 	private JWTUtils JWTUtils;
-	
+
 	@Override
 	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
 			throws ServletException, IOException {
 		String token = JWTUtils.getToken(request);
-		if (StringUtils.hasText(token) && JWTUtils.validateToken(token)) {
-			String username = JWTUtils.getUsernameOfToken(token);
-			UserDetails userDetails = actorService.loadUserByUsername(username);
-			UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(
-					userDetails, null, userDetails.getAuthorities());
-			SecurityContextHolder.getContext().setAuthentication(authenticationToken);
+		try {
+			if (StringUtils.hasText(token) && JWTUtils.validateToken(token)) {
+				String username = JWTUtils.getUsernameOfToken(token);
+				UserDetails userDetails = actorService.loadUserByUsername(username);
+				UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(
+						userDetails, null, userDetails.getAuthorities());
+				SecurityContextHolder.getContext().setAuthentication(authenticationToken);
+			}
+		} catch (Exception e) {
+			SecurityContextHolder.clearContext();
 		}
 		filterChain.doFilter(request, response);
 	}
