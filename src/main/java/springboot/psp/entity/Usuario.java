@@ -15,11 +15,13 @@ public class Usuario extends Actor {
 
 	public Usuario() {
 		super();
+		setRol(Rol.USUARIO);
 	}
 
 	public Usuario(String nombreUsuario, String nombre, String apellidos, LocalDate fechaNacimiento, String fotografia,
 			String correo, String contrasena) {
 		super(nombreUsuario, nombre, apellidos, fechaNacimiento, fotografia, correo, contrasena);
+		setRol(Rol.USUARIO);
 	}
 
 	public List<Solicitud> getSolicitudes() {
