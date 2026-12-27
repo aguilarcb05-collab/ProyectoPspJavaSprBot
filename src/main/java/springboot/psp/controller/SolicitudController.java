@@ -21,28 +21,6 @@ public class SolicitudController {
     @Autowired
     private SolicitudService solicitudService;
 
-    @GetMapping("")
-    public ResponseEntity<List<Solicitud>> verSolicitudes() {
-        return ResponseEntity.status(HttpStatus.OK).body(solicitudService.listaSolicituds());
-    }
-    
-    @GetMapping("/{idSolicitud}")
-    public ResponseEntity<Solicitud> verSolicitud(@PathVariable int idSolicitud){
-    	Optional<Solicitud> solicitudOpcional=solicitudService.verSolicitud(idSolicitud);
-    	if(solicitudOpcional==null) {
-    		return ResponseEntity.status(HttpStatus.OK).build();
-    	}
-    	return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-    }
-    
-    @PostMapping("/{idUsuario}/{idActividad}")
-    public ResponseEntity<Solicitud> crearSolicitud(@PathVariable int idUsuario,@PathVariable int idActividad){
-		Solicitud solicitud=solicitudService.crearSolicitudDeInscripcion(idUsuario, idActividad); 
-    	if(solicitud==null) {
-    		return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-    	}
-    	return ResponseEntity.status(HttpStatus.CREATED).body(solicitud);
-    }
     
     
 } 

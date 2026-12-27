@@ -17,18 +17,4 @@ import springboot.psp.service.AdministradorService;
 public class AdministradorController {
 	@Autowired
 	AdministradorService administradorService;
-	
-	@GetMapping("")
-	public ResponseEntity<List<Administrador>> administradores(){
-		return ResponseEntity.status(HttpStatus.OK).body(administradorService.revisarAdministradores());
-	}
-	
-	@GetMapping("/{idAdministrador}")
-	public ResponseEntity<Administrador> administrador(int idAdministrador){
-		Administrador administradorEncontrado=administradorService.revisarAdministrador(idAdministrador);
-		if(administradorEncontrado==null) {
-			return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-		}
-		return ResponseEntity.status(HttpStatus.OK).body(administradorEncontrado);
-	}
 }

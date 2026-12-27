@@ -21,42 +21,5 @@ public class ActividadController {
 	@Autowired
 	private ActividadService actividadService;
 	
-	// REQ 1.b: "Consultar las actividades disponibles y su información"
-	@GetMapping
-	public ResponseEntity<List<Actividad>> findAll() {
-		return ResponseEntity.ok(actividadService.listarActividades());
-	}
-	// REQ 1.b: ver la información de una actividad concreta.
-	@GetMapping("/{id}")
-	public ResponseEntity<Actividad> findById(@PathVariable int id) {
-		Optional<Actividad> actividadOpt = actividadService.buscarActividad(id);
-		if (actividadOpt.isPresent()) {
-			return ResponseEntity.ok(actividadOpt.get());
-		}
-		return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-	}
-	// REQ 4.b: "Crear actividad"
-	@PostMapping("/create")
-	public ResponseEntity<Actividad> create(@RequestBody Actividad a) {
-		return ResponseEntity.status(HttpStatus.CREATED).body(actividadService.crearActividad(a));
-	}
-
-	// REQ 4.b: "Modificar actividad"
-	@PostMapping("/{id}/edit")
-	public ResponseEntity<Actividad> update(@PathVariable int id, @RequestBody Actividad a) {
-		Actividad editada = actividadService.modificarActividad(id, a);
-		if (editada != null) {
-			return ResponseEntity.ok(editada);
-		}
-		return ResponseEntity.notFound().build();
-	}
-
-	// REQ 4.b: "Eliminar actividad"
-	@PostMapping("/{id}/delete")
-	public ResponseEntity<Void> delete(@PathVariable int id) {
-		if (actividadService.borrarActividad(id)) {
-			return ResponseEntity.noContent().build();
-		}
-		return ResponseEntity.notFound().build();
-	}
+	
 }

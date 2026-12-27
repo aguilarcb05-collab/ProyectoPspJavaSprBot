@@ -27,22 +27,7 @@ public class AdministradorService {
 	@Autowired
 	private AdministradorRepository administradorRepository;
 	
-	//4a
-	public List<Usuario> revisarUsuarios() {
-        return usuarioRepository.findAll();
-    }
-	//4a
-	public List<Administrador> revisarAdministradores(){
-		return administradorRepository.findAll();
-	}
-	//4a
-	public Administrador revisarAdministrador(int idAdminisrador){
-		Optional<Administrador> administradorOpcional=administradorRepository.findById(idAdminisrador);
-		if(administradorOpcional.isPresent()) {
-			return administradorOpcional.get();
-		}
-		return null;
-	}
+	
 	
 	
 }
