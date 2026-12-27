@@ -9,7 +9,9 @@ import jakarta.transaction.Transactional;
 import springboot.psp.entity.Comentario;
 import springboot.psp.entity.Solicitud;
 import springboot.psp.entity.TipoEstadoActividad;
+import springboot.psp.entity.Usuario;
 import springboot.psp.repository.ComentarioRepository;
+import springboot.psp.security.JWTUtils;
 
 @Service
 public class ComentarioService {
@@ -19,6 +21,9 @@ public class ComentarioService {
 	
 	@Autowired
 	SolicitudService solicitudService;
+	
+	@Autowired
+	JWTUtils jwtUtils;
 	
 	//3b
 	@Transactional
@@ -36,7 +41,13 @@ public class ComentarioService {
 			return -3;
 		}
 		
+		Usuario usuario = jwtUtils.userLogin();
+
+		if (solicitudEncontrada.get().getUsuario().getId() != usuario.getId()) {
+			return -4; // no es suya
+		}
 		
+		comentario.setSolicitud(solicitudEncontrada.get());
 		comentarioRepository.save(comentario);
 		return 0;
 	}
