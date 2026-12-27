@@ -26,5 +26,5 @@ public class SolicitudService {
 	UsuarioRepository usuarioRepository;
 	
 
-	a
+	ad
 }
