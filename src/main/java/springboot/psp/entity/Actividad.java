@@ -46,6 +46,7 @@ public class Actividad extends DomainEntity{
     private String comentario;
 
     
+	
 
 	
 
@@ -196,5 +197,6 @@ public class Actividad extends DomainEntity{
     public void setEstadoActividad(TipoEstadoActividad estadoActividad) {
         this.estadoActividad = estadoActividad;
     }
+    
 
 }

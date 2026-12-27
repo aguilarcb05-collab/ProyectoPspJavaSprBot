@@ -1,11 +1,13 @@
 package springboot.psp.entity;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.NotNull;
 
 @Entity
@@ -23,6 +25,19 @@ public class Solicitud extends DomainEntity {
 
 	@ManyToOne
 	private Actividad actividad;
+	
+	@OneToMany
+	private List<Comentario> comentarios;
+	
+	public List<Comentario> getComentarios() {
+		return comentarios;
+	}
+
+	public void setComentarios(List<Comentario> comentarios) {
+		this.comentarios = comentarios;
+	}
+
+	
 
 	public Solicitud() {
 		super();

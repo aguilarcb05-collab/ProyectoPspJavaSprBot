@@ -1,10 +1,15 @@
 package springboot.psp.service;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import springboot.psp.repository.ActividadRepository;
+import springboot.psp.repository.AdministradorRepository;
+import springboot.psp.repository.SolicitudRepository;
+import springboot.psp.repository.UsuarioRepository;
 
 @Service
 public class ActividadService {
-<<<<<<< HEAD
 	
 	@Autowired
 	ActividadRepository actividadRepository;
