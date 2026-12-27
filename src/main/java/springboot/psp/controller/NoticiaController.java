@@ -9,13 +9,14 @@ public class NoticiaController {
 
 	// 1. Un actor no autenticado deberá ser capaz de
 	//   c. Acceder a las noticias publicadas.
-	//      GET  /news                          (público)
-	//      GET  /news/{id}                     (público)
+	//      ▪ Listar noticias: GET /news
+	//      ▪ Ver una noticia: GET /news/{id}
 
 	// 4. Un actor autenticado como administrador deberá ser capaz de
 	//   e. Gestionar las noticias, pudiendo crearlas, consultarlas, modificarlas y eliminarlas.
-	//      POST   /news                        (ADMINISTRADOR)
-	//      PUT    /news/{id}                   (ADMINISTRADOR)
-	//      DELETE /news/{id}                   (ADMINISTRADOR)
+	//      ▪ Crear una noticia: POST /news
+	//      ▪ Consultar noticias: las mismas rutas públicas GET /news y GET /news/{id}
+	//      ▪ Modificar una noticia: PUT /news/{id}
+	//      ▪ Eliminar una noticia: DELETE /news/{id}
 
 }

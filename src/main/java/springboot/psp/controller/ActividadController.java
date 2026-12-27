@@ -9,18 +9,18 @@ public class ActividadController {
 
 	// 1. Un actor no autenticado deberá ser capaz de
 	//   b. Consultar las actividades disponibles y su información.
-	//      GET  /activities                    (público)
-	//      GET  /activities/{id}               (público)
+	//      ▪ Listar actividades: GET /activities
+	//      ▪ Ver una actividad: GET /activities/{id}
 
 	// 4. Un actor autenticado como administrador deberá ser capaz de
-	//   b. Administrar las jornadas, pudiendo crearlas, consultarlas, modificarlas y eliminarlas.
-	//      POST   /activities                  (ADMINISTRADOR)
-	//      PUT    /activities/{id}             (ADMINISTRADOR)
-	//      DELETE /activities/{id}             (ADMINISTRADOR)
+	//   b. Administrar las actividades, pudiendo crearlas, consultarlas, modificarlas y eliminarlas.
+	//      ▪ Crear una actividad: POST /activities
+	//      ▪ Consultar actividades: las mismas rutas públicas GET /activities y GET /activities/{id}
+	//      ▪ Modificar una actividad: PUT /activities/{id}
+	//      ▪ Eliminar una actividad: DELETE /activities/{id}
 
 	// 3. Un actor autenticado como usuario deberá ser capaz de
 	//   a. Solicitar su inscripción en actividades.
-	//      POST /activities/{id}/solicitudes   (USUARIO)
-	//   (la valoración de la actividad se hace en SolicitudController: el comentario es un atributo de Solicitud)
+	//      ▪ POST /activities/{id}/solicitudes (lo implementa SolicitudController)
 
 }
