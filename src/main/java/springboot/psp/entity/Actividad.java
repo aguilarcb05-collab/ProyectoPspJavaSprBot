@@ -5,6 +5,8 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -40,98 +42,31 @@ public class Actividad extends DomainEntity{
     @Enumerated(EnumType.STRING)
     private TipoEstadoActividad estadoActividad;
     
+    @JsonIgnore
     @OneToMany(mappedBy = "actividad")
     private List<Solicitud> solicitudes = new ArrayList<>();
     
     private String comentario;
 
-    
-
-	
-
 	public Actividad() {
     }
-
-    
-
-    
-
-	
-
-
-
-
-
-	public Actividad(int id, int version, @NotBlank String nombre, @NotBlank String descripcion,
-			@NotNull LocalDate fecha, @NotNull LocalDateTime horaInicio, @NotNull LocalDateTime horaFinalizacion,
-			@NotNull String ubicacion, @NotNull int maximosParticipantes, @NotBlank TipoEstadoActividad estadoActividad,
-			List<Solicitud> solicitudes, String comentario) {
-		super(id, version);
-		this.nombre = nombre;
-		this.descripcion = descripcion;
-		this.fecha = fecha;
-		this.horaInicio = horaInicio;
-		this.horaFinalizacion = horaFinalizacion;
-		this.ubicacion = ubicacion;
-		this.maximosParticipantes = maximosParticipantes;
-		this.estadoActividad = estadoActividad;
-		this.solicitudes = solicitudes;
-		this.comentario = comentario;
-	}
-
-
-	
-
-
-
-
-
-
-
 
 	public String getComentario() {
 		return comentario;
 	}
 
 
-
-
-
-
-
-
-
-
-
 	public void setComentario(String comentario) {
 		this.comentario = comentario;
 	}
-
-
-
-
-
-
-
-
-
-
 
 	public List<Solicitud> getSolicitudes() {
 		return solicitudes;
 	}
 
-
-
-
-
 	public void setSolicitudes(List<Solicitud> solicitudes) {
 		this.solicitudes = solicitudes;
 	}
-
-
-
-
 
 	public String getNombre() {
         return nombre;
