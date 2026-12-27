@@ -25,5 +25,6 @@ public class SolicitudService {
 	@Autowired
 	UsuarioRepository usuarioRepository;
 	
-	
+
+	a
 }
