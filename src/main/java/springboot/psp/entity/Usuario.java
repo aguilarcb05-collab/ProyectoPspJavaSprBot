@@ -4,12 +4,15 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToMany;
 
 @Entity
 public class Usuario extends Actor {
 
+	@JsonIgnore
 	@OneToMany(mappedBy = "usuario")
 	private List<Solicitud> solicitudes = new ArrayList<>();
 

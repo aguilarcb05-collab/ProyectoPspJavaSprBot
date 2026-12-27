@@ -11,4 +11,6 @@ import springboot.psp.entity.Actor;
 public interface ActorRepository extends JpaRepository<Actor, Integer> {
 
 	Optional<Actor> findByNombreUsuario(String nombreUsuario);
+
+	Optional<Actor> findByCorreo(String correo);
 }
