@@ -1,11 +1,18 @@
 package springboot.psp.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import springboot.psp.service.ActividadService;
 
 @RestController
 @RequestMapping("/activities")
 public class ActividadController {
+	@Autowired
+	private ActividadService actividadService;
+	
+	
 
 	// 1. Un actor no autenticado deberá ser capaz de
 	//   b. Consultar las actividades disponibles y su información.

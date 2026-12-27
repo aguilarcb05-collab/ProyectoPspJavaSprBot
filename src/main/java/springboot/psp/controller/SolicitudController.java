@@ -7,6 +7,9 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/solicitudes")
 public class SolicitudController {
 
+    
+    
+
 	// 3. Un actor autenticado como usuario deberá ser capaz de
 	//   a. Solicitar su inscripción en actividades, consultar el estado de sus solicitudes y
 	//      cancelar aquellas que se encuentren en estado "PENDIENTE".
@@ -24,6 +27,7 @@ public class SolicitudController {
 	//      ▪ Aprobar una solicitud: PUT /solicitudes/{id}/aprobar
 	//      ▪ Rechazar una solicitud: PUT /solicitudes/{id}/rechazar
 	//   d. Revisar los comentarios realizados por los participantes de las actividades.
+	//      GET  /solicitudes/comentarios       (ADMINISTRADOR; solicitudes con comentario)
 	//      ▪ Listar comentarios: GET /solicitudes/comentarios
 
 }
