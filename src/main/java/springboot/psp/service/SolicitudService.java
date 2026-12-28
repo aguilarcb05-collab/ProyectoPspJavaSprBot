@@ -1,6 +1,8 @@
 package springboot.psp.service;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,20 +15,69 @@ import springboot.psp.entity.Solicitud;
 import springboot.psp.entity.TipoEstadoActividad;
 import springboot.psp.entity.TipoEstadoSolicitud;
 import springboot.psp.entity.Usuario;
+import springboot.psp.repository.ActividadRepository;
 import springboot.psp.repository.SolicitudRepository;
+import springboot.psp.repository.UsuarioRepository;
 import springboot.psp.security.JWTUtils;
 
 @Service
 public class SolicitudService {
 
 	@Autowired
-	private SolicitudRepository solicitudRepository;
+	SolicitudRepository solicitudRepository;
+	@Autowired
+	ActividadRepository actividadRepository;
+	@Autowired
+	UsuarioRepository usuarioRepository;
+
 	// @Lazy: ActividadService tambien usa SolicitudService (borrar solicitudes) y Spring no admite el ciclo
 	@Autowired
 	@Lazy
 	private ActividadService actividadService;
+
 	@Autowired
-	private JWTUtils jwtUtils;
+	JWTUtils jwtUtils;
+
+	// ===== Carlos =====
+
+	//3a.a
+	public List<Solicitud> findAll(){
+		List<Solicitud> todasSolicitudes=solicitudRepository.findAll();
+		List<Solicitud> misSolicitudes=new ArrayList<Solicitud>();
+		Usuario usuario=jwtUtils.userLogin();
+
+		for(Solicitud s: todasSolicitudes) {
+			if(usuario.getSolicitudes().contains(s)) {
+				misSolicitudes.add(s);
+			}
+		}
+
+		return misSolicitudes;
+	}
+
+	//3a.b
+	public int deleteBySolicitudPendiente(int id) {
+		Optional<Solicitud> solicitudEncontrada=solicitudRepository.findById(id);
+		if(solicitudEncontrada.isEmpty()) {
+			return -1;
+
+		}
+
+		if(solicitudEncontrada.get().getTipoSolicitud()==TipoEstadoSolicitud.PENDIENTE) {
+			solicitudRepository.deleteById(id);
+			return 0;
+		} else {
+			return -2;
+		}
+
+	}
+
+	//NECESARIO PARA EL 3B
+	public Optional<Solicitud> findById(int idSolicitud) {
+		return solicitudRepository.findById(idSolicitud);
+	}
+
+	// ===== Jaime =====
 
 	// 3.a Solicitar su inscripción en una actividad: POST /activities/{id}/solicitudes
 	//  1 = creada (201), -1 = no existe (404), -2 = no está ABIERTA (409),
@@ -65,7 +116,6 @@ public class SolicitudService {
 		solicitudRepository.deleteByActividad(actividad);
 	}
 
-	// 3. a. Consultar el estado de sus solicitudes y cancelar aquellas que se encuentren en estado "PENDIENTE".
 	// 3. b. Añadir una valoración sobre una actividad en la que haya participado una vez que
 	//       esta haya finalizado: solo la suya, solicitud APROBADA y actividad FINALIZADA.
 	// 4. c. Consultar las solicitudes de inscripción, pudiendo consultarlas, aprobarlas y rechazarlas.

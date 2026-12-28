@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -48,25 +47,78 @@ public class Actividad extends DomainEntity{
     
     private String comentario;
 
+    
+	
+
+	
+
 	public Actividad() {
     }
+
+    
+
+    
+
+	
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
 
 	public String getComentario() {
 		return comentario;
 	}
 
 
+
+
+
+
+
+
+
+
+
 	public void setComentario(String comentario) {
 		this.comentario = comentario;
 	}
+
+
+
+
+
+
+
+
+
+
 
 	public List<Solicitud> getSolicitudes() {
 		return solicitudes;
 	}
 
+
+
+
+
 	public void setSolicitudes(List<Solicitud> solicitudes) {
 		this.solicitudes = solicitudes;
 	}
+
+
+
+
 
 	public String getNombre() {
         return nombre;
@@ -131,5 +183,6 @@ public class Actividad extends DomainEntity{
     public void setEstadoActividad(TipoEstadoActividad estadoActividad) {
         this.estadoActividad = estadoActividad;
     }
+    
 
 }
