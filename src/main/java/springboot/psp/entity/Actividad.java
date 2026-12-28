@@ -45,7 +45,6 @@ public class Actividad extends DomainEntity{
     @OneToMany(mappedBy = "actividad")
     private List<Solicitud> solicitudes = new ArrayList<>();
     
-    private String comentario;
 
     
 	
@@ -76,9 +75,6 @@ public class Actividad extends DomainEntity{
 
 
 
-	public String getComentario() {
-		return comentario;
-	}
 
 
 
@@ -90,9 +86,6 @@ public class Actividad extends DomainEntity{
 
 
 
-	public void setComentario(String comentario) {
-		this.comentario = comentario;
-	}
 
 
 
