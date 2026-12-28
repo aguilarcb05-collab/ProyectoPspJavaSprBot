@@ -50,6 +50,12 @@ public class SecurityConfiguration {
 						// Administrador
 						.requestMatchers(HttpMethod.GET, "/users").hasAuthority("ADMINISTRADOR")
 
+						// Actividades (Jaime): inscripción solo USUARIO; crear, modificar y borrar solo ADMINISTRADOR
+						.requestMatchers(HttpMethod.POST, "/activities/*/solicitudes").hasAuthority("USUARIO")
+						.requestMatchers(HttpMethod.POST, "/activities").hasAuthority("ADMINISTRADOR")
+						.requestMatchers(HttpMethod.PUT, "/activities/*").hasAuthority("ADMINISTRADOR")
+						.requestMatchers(HttpMethod.DELETE, "/activities/*").hasAuthority("ADMINISTRADOR")
+
 						// El resto exige token. Cada compañero añade el rol de sus rutas.
 						.anyRequest().authenticated())
 				.exceptionHandling(ex -> ex
