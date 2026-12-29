@@ -4,7 +4,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToOne;
 
 @Entity
-public class Comentario {
+public class Comentario extends DomainEntity {
 
 	private String contenido;
 	
