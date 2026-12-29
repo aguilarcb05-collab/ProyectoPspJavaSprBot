@@ -75,8 +75,11 @@ public class JWTUtils {
 	 */
 	@SuppressWarnings("unchecked")
 	public <T> T userLogin() {
+		if (SecurityContextHolder.getContext().getAuthentication() == null) {
+			return null;
+		}
 		String username = SecurityContextHolder.getContext().getAuthentication().getName();
-		if (!StringUtils.hasText(username)) {
+		if (!StringUtils.hasText(username) || "anonymousUser".equals(username)) {
 			return null;
 		}
 		Optional<Actor> actorO = actorService.findByNombreUsuario(username);

@@ -8,11 +8,14 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.bind.annotation.PostMapping;
+
+import jakarta.servlet.http.HttpServletResponse;
 
 @Configuration
 @EnableWebSecurity
@@ -61,6 +64,31 @@ public class SecurityConfiguration {
 	        //CARLOS HE HECHO 3A.B 3A.C 3B, 4C ENTERO, 4D
 	        .anyRequest().denyAll());
 		http.addFilterBefore(JWTAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+		http.csrf(csrf -> csrf.disable())
+				.authorizeHttpRequests(auth -> auth
+						// Rutas públicas
+						.requestMatchers("/error").permitAll()
+						.requestMatchers(HttpMethod.POST, "/login").permitAll()
+						.requestMatchers(HttpMethod.POST, "/users/register").permitAll()
+						.requestMatchers(HttpMethod.GET, "/activities", "/activities/*").permitAll()
+						.requestMatchers(HttpMethod.GET, "/news", "/news/*").permitAll()
+
+						// Actor autenticado: usuario o administrador
+						.requestMatchers("/users/me", "/users/me/export").authenticated()
+
+						// Administrador
+						.requestMatchers(HttpMethod.GET, "/users").hasAuthority("ADMINISTRADOR")
+
+						// El resto exige token. Cada compañero añade el rol de sus rutas.
+						.anyRequest().authenticated())
+				.exceptionHandling(ex -> ex
+						.authenticationEntryPoint((request, response, authException) -> response
+								.sendError(HttpServletResponse.SC_UNAUTHORIZED))
+						.accessDeniedHandler((request, response, accessDeniedException) -> response
+								.sendError(HttpServletResponse.SC_FORBIDDEN)))
+				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+				.addFilterBefore(JWTAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+
 		return http.build();
 	}
 }
