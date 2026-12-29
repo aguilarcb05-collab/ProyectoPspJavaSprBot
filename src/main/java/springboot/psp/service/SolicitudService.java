@@ -40,8 +40,8 @@ public class SolicitudService {
 
 	// ===== Carlos =====
 
-	//3a.a
-	public List<Solicitud> findAll(){
+	//3a.b
+	public List<Solicitud> findAllMe(){
 		List<Solicitud> todasSolicitudes=solicitudRepository.findAll();
 		List<Solicitud> misSolicitudes=new ArrayList<Solicitud>();
 		Usuario usuario=jwtUtils.userLogin();
@@ -54,6 +54,9 @@ public class SolicitudService {
 
 		return misSolicitudes;
 	}
+
+	
+	//3a.c
 
 	//3a.b
 	public int deleteBySolicitudPendiente(int id) {
@@ -72,10 +75,49 @@ public class SolicitudService {
 
 	}
 
-	//NECESARIO PARA EL 3B
+	//NECESARIO PARA EL 3B y 4c.b
 	public Optional<Solicitud> findById(int idSolicitud) {
 		return solicitudRepository.findById(idSolicitud);
 	}
+
+	
+	//4c.a
+	public List<Solicitud> findAll(){
+		return solicitudRepository.findAll();
+	}
+	
+	//4c.c
+	public int aprove(int idSolicitud) {
+		Optional<Solicitud> solicitudEncontrada=solicitudRepository.findById(idSolicitud);
+		if(solicitudEncontrada.isEmpty()) {
+			return -1;
+		}
+		
+		if(solicitudEncontrada.get().getTipoSolicitud()==TipoEstadoSolicitud.PENDIENTE) {
+			solicitudEncontrada.get().setTipoSolicitud(TipoEstadoSolicitud.APROBADA);
+			return 0;
+		}else {
+			return -2;
+		}
+		
+	}
+	
+	//4c.d
+	public int disaprove(int idSolicitud) {
+		Optional<Solicitud> solicitudEncontrada=solicitudRepository.findById(idSolicitud);
+		if(solicitudEncontrada.isEmpty()) {
+			return -1;
+		}
+		
+		if(solicitudEncontrada.get().getTipoSolicitud()==TipoEstadoSolicitud.PENDIENTE) {
+			solicitudEncontrada.get().setTipoSolicitud(TipoEstadoSolicitud.RECHAZADA);
+			return 0;
+		}else {
+			return -2;
+		}
+	}
+	
+	
 
 	// ===== Jaime =====
 

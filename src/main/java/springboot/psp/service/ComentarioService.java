@@ -1,5 +1,6 @@
 package springboot.psp.service;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -50,5 +51,10 @@ public class ComentarioService {
 		comentario.setSolicitud(solicitudEncontrada.get());
 		comentarioRepository.save(comentario);
 		return 0;
+	}
+	
+	//4d
+	public List<Comentario> findAll(){
+		return comentarioRepository.findAll();
 	}
 }
