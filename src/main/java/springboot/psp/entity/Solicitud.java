@@ -3,12 +3,15 @@ package springboot.psp.entity;
 import java.time.LocalDate;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.NotNull;
+import jakarta.persistence.CascadeType;
 
 @Entity
 public class Solicitud extends DomainEntity {
@@ -25,10 +28,11 @@ public class Solicitud extends DomainEntity {
 
 	@ManyToOne
 	private Actividad actividad;
-	
-	@OneToMany
+
+	@OneToMany(mappedBy = "solicitud", cascade = CascadeType.REMOVE)
+	@JsonIgnoreProperties("solicitud")
 	private List<Comentario> comentarios;
-	
+
 	public List<Comentario> getComentarios() {
 		return comentarios;
 	}
@@ -36,8 +40,6 @@ public class Solicitud extends DomainEntity {
 	public void setComentarios(List<Comentario> comentarios) {
 		this.comentarios = comentarios;
 	}
-
-	
 
 	public Solicitud() {
 		super();

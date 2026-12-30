@@ -41,37 +41,29 @@ public class SolicitudService {
 	// ===== Carlos =====
 
 	//3a.b
+	@Transactional
 	public List<Solicitud> findAllMe(){
-		List<Solicitud> todasSolicitudes=solicitudRepository.findAll();
-		List<Solicitud> misSolicitudes=new ArrayList<Solicitud>();
-		Usuario usuario=jwtUtils.userLogin();
-
-		for(Solicitud s: todasSolicitudes) {
-			if(usuario.getSolicitudes().contains(s)) {
-				misSolicitudes.add(s);
-			}
-		}
-
-		return misSolicitudes;
+		Usuario usuario = jwtUtils.userLogin();
+		return solicitudRepository.findByUsuario(usuario);
 	}
 
 	
 	//3a.c
-
-	//3a.b
+@Transactional
 	public int deleteBySolicitudPendiente(int id) {
 		Optional<Solicitud> solicitudEncontrada=solicitudRepository.findById(id);
 		if(solicitudEncontrada.isEmpty()) {
 			return -1;
-
 		}
-
-		if(solicitudEncontrada.get().getTipoSolicitud()==TipoEstadoSolicitud.PENDIENTE) {
-			solicitudRepository.deleteById(id);
-			return 0;
-		} else {
+		Usuario usuario = jwtUtils.userLogin();
+		if (solicitudEncontrada.get().getUsuario().getId() != usuario.getId()) {
+			return -3;
+		}
+		if (solicitudEncontrada.get().getTipoSolicitud() != TipoEstadoSolicitud.PENDIENTE) {
 			return -2;
 		}
+		solicitudRepository.deleteById(id);
+		return 0;
 
 	}
 
@@ -87,34 +79,39 @@ public class SolicitudService {
 	}
 	
 	//4c.c
+	@Transactional
 	public int aprove(int idSolicitud) {
-		Optional<Solicitud> solicitudEncontrada=solicitudRepository.findById(idSolicitud);
-		if(solicitudEncontrada.isEmpty()) {
+		Optional<Solicitud> solicitudEncontrada = solicitudRepository.findById(idSolicitud);
+		if (solicitudEncontrada.isEmpty()) {
 			return -1;
 		}
-		
-		if(solicitudEncontrada.get().getTipoSolicitud()==TipoEstadoSolicitud.PENDIENTE) {
-			solicitudEncontrada.get().setTipoSolicitud(TipoEstadoSolicitud.APROBADA);
-			return 0;
-		}else {
+		if (solicitudEncontrada.get().getTipoSolicitud() != TipoEstadoSolicitud.PENDIENTE) {
 			return -2;
 		}
+		Actividad actividad = solicitudEncontrada.get().getActividad();
+		long aprobadas = solicitudRepository.countByActividadAndTipoSolicitud(actividad,
+				TipoEstadoSolicitud.APROBADA);
+		if (aprobadas >= actividad.getMaximosParticipantes()) {
+			return -3;
+		}
+		solicitudEncontrada.get().setTipoSolicitud(TipoEstadoSolicitud.APROBADA);
+		return 0;
 		
 	}
 	
 	//4c.d
+	@Transactional
 	public int disaprove(int idSolicitud) {
 		Optional<Solicitud> solicitudEncontrada=solicitudRepository.findById(idSolicitud);
 		if(solicitudEncontrada.isEmpty()) {
 			return -1;
 		}
 		
-		if(solicitudEncontrada.get().getTipoSolicitud()==TipoEstadoSolicitud.PENDIENTE) {
-			solicitudEncontrada.get().setTipoSolicitud(TipoEstadoSolicitud.RECHAZADA);
-			return 0;
-		}else {
+		if (solicitudEncontrada.get().getTipoSolicitud() != TipoEstadoSolicitud.PENDIENTE) {
 			return -2;
 		}
+		solicitudEncontrada.get().setTipoSolicitud(TipoEstadoSolicitud.RECHAZADA);
+		return 0;
 	}
 	
 	
