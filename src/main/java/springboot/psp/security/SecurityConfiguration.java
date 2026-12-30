@@ -36,37 +36,9 @@ public class SecurityConfiguration {
 
 	@Bean
 	SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-	    http.csrf(csrf -> csrf.disable())
-	        .authorizeHttpRequests(auth -> auth
-	        
-	        //ROL DE USUARIO
-	        //3a.a
-	        		
-	        //3a.b
-	        .requestMatchers(HttpMethod.GET, "/solicitudes/mis").hasRole("USUARIO")
-	        //3a.c
-	        .requestMatchers(HttpMethod.DELETE, "/solicitudes/*").hasRole("USUARIO")
-			//3b
-	        .requestMatchers(HttpMethod.POST, "/solicitudes/*/comentario").hasRole("USUARIO")
-	        
-	        //ROL DE ADMINISTRADOR
-	        //4c.a
-	        .requestMatchers(HttpMethod.GET, "/solicitudes").hasRole("ADMINISTRADOR")
-	        //4c.b
-	        .requestMatchers(HttpMethod.GET, "/solicitudes/*").hasRole("ADMINISTRADOR")
-	        //4c.c
-	        .requestMatchers(HttpMethod.PUT, "/solicitudes/*/aprobar").hasRole("ADMINISTRADOR")
-	        //4c.d
-	        .requestMatchers(HttpMethod.PUT, "/solicitudes/*/rechazar").hasRole("ADMINISTRADOR")
-	        //4d
-	        .requestMatchers(HttpMethod.GET, "/solicitudes/comentarios").hasRole("ADMINISTRADOR")
-	        
-	        //CARLOS HE HECHO 3A.B 3A.C 3B, 4C ENTERO, 4D
-	        .anyRequest().denyAll());
-		http.addFilterBefore(JWTAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 		http.csrf(csrf -> csrf.disable())
 				.authorizeHttpRequests(auth -> auth
-						// Rutas públicas
+						// Rutas públicas (Aly)
 						.requestMatchers("/error").permitAll()
 						.requestMatchers(HttpMethod.POST, "/login").permitAll()
 						.requestMatchers(HttpMethod.POST, "/users/register").permitAll()
@@ -79,13 +51,25 @@ public class SecurityConfiguration {
 						// Administrador
 						.requestMatchers(HttpMethod.GET, "/users").hasAuthority("ADMINISTRADOR")
 
-						// Actividades (Jaime): inscripción solo USUARIO; crear, modificar y borrar solo ADMINISTRADOR
+						// Actividades (Jaime)
 						.requestMatchers(HttpMethod.POST, "/activities/*/solicitudes").hasAuthority("USUARIO")
 						.requestMatchers(HttpMethod.POST, "/activities").hasAuthority("ADMINISTRADOR")
 						.requestMatchers(HttpMethod.PUT, "/activities/*").hasAuthority("ADMINISTRADOR")
 						.requestMatchers(HttpMethod.DELETE, "/activities/*").hasAuthority("ADMINISTRADOR")
 
-						// El resto exige token. Cada compañero añade el rol de sus rutas.
+						// Solicitudes y comentarios (Carlos)
+						.requestMatchers(HttpMethod.GET, "/solicitudes/mis").hasAuthority("USUARIO")
+						.requestMatchers(HttpMethod.GET, "/solicitudes/comentarios").hasAuthority("ADMINISTRADOR")
+						.requestMatchers(HttpMethod.POST, "/solicitudes/*/comentario").hasAuthority("USUARIO")
+						.requestMatchers(HttpMethod.DELETE, "/solicitudes/*").hasAuthority("USUARIO")
+						.requestMatchers(HttpMethod.GET, "/solicitudes").hasAuthority("ADMINISTRADOR")
+						.requestMatchers(HttpMethod.GET, "/solicitudes/*").hasAuthority("ADMINISTRADOR")
+						.requestMatchers(HttpMethod.PUT, "/solicitudes/*/aprobar").hasAuthority("ADMINISTRADOR")
+						.requestMatchers(HttpMethod.PUT, "/solicitudes/*/rechazar").hasAuthority("ADMINISTRADOR")
+						// Noticias (Javier)
+						.requestMatchers(HttpMethod.POST, "/news").hasAuthority("ADMINISTRADOR")
+						.requestMatchers(HttpMethod.PUT, "/news/*").hasAuthority("ADMINISTRADOR")
+						.requestMatchers(HttpMethod.DELETE, "/news/*").hasAuthority("ADMINISTRADOR")
 						.anyRequest().authenticated())
 				.exceptionHandling(ex -> ex
 						.authenticationEntryPoint((request, response, authException) -> response

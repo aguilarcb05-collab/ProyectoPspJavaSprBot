@@ -10,6 +10,7 @@ import jakarta.transaction.Transactional;
 import springboot.psp.entity.Comentario;
 import springboot.psp.entity.Solicitud;
 import springboot.psp.entity.TipoEstadoActividad;
+import springboot.psp.entity.TipoEstadoSolicitud;
 import springboot.psp.entity.Usuario;
 import springboot.psp.repository.ComentarioRepository;
 import springboot.psp.security.JWTUtils;
@@ -29,25 +30,30 @@ public class ComentarioService {
 	//3b
 	@Transactional
 	public int createComentarioValoracion(int idSolicitud, Comentario comentario) {
-		Optional<Solicitud> solicitudEncontrada=solicitudService.findById(idSolicitud);
-		if(solicitudEncontrada.isEmpty()) {
+		Optional<Solicitud> solicitudEncontrada = solicitudService.findById(idSolicitud);
+		if (solicitudEncontrada.isEmpty()) {
 			return -1;
 		}
-		
-		if(solicitudEncontrada.get().getActividad().getEstadoActividad()!=TipoEstadoActividad.FINALIZADA) {
+
+		Usuario usuario = jwtUtils.userLogin();
+		if (solicitudEncontrada.get().getUsuario().getId() != usuario.getId()) {
+			return -4;
+		}
+
+		if (solicitudEncontrada.get().getTipoSolicitud() != TipoEstadoSolicitud.APROBADA) {
+			return -5;
+		}
+
+		if (solicitudEncontrada.get().getActividad().getEstadoActividad() != TipoEstadoActividad.FINALIZADA) {
 			return -2;
 		}
-		
-		if(comentario.getValoracion()<0||comentario.getValoracion()>5) {
+
+		if (comentario.getValoracion() < 0 || comentario.getValoracion() > 5) {
 			return -3;
 		}
-		
-		Usuario usuario = jwtUtils.userLogin();
 
-		if (solicitudEncontrada.get().getUsuario().getId() != usuario.getId()) {
-			return -4; // no es suya
-		}
-		
+		comentario.setId(0);
+		comentario.setVersion(0);
 		comentario.setSolicitud(solicitudEncontrada.get());
 		comentarioRepository.save(comentario);
 		return 0;

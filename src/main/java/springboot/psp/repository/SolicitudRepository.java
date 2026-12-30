@@ -1,5 +1,7 @@
 package springboot.psp.repository;
 
+import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -22,7 +24,6 @@ public interface SolicitudRepository extends JpaRepository<Solicitud, Integer> {
 	void deleteByActividad(Actividad actividad);
 
 	// Carlos
-	@Modifying
-	@Query("delete from Solicitud s where s.usuario.id = :usuarioId")
-	void deleteByUsuarioId(@Param("usuarioId") int usuarioId);
+	void deleteByUsuarioId(int usuarioId);
+	List<Solicitud> findByUsuario(Usuario usuario);
 }
