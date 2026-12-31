@@ -69,7 +69,7 @@ public class SecurityConfiguration {
 						// Solicitudes y comentarios (Carlos)
 						.requestMatchers(HttpMethod.GET, "/solicitudes/mis").hasAuthority("USUARIO")
 						.requestMatchers(HttpMethod.GET, "/solicitudes/comentarios").hasAuthority("ADMINISTRADOR")
-						.requestMatchers(HttpMethod.POST, "/solicitudes/*/comentario").hasAuthority("USUARIO")
+						.requestMatchers(HttpMethod.PUT, "/solicitudes/*/comentario").hasAuthority("USUARIO")
 						.requestMatchers(HttpMethod.DELETE, "/solicitudes/*").hasAuthority("USUARIO")
 						.requestMatchers(HttpMethod.GET, "/solicitudes").hasAuthority("ADMINISTRADOR")
 						.requestMatchers(HttpMethod.GET, "/solicitudes/*").hasAuthority("ADMINISTRADOR")

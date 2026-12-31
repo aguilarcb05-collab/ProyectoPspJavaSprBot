@@ -5,7 +5,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -22,7 +22,7 @@ public class ComentarioController {
 	
 	
 	//3b
-	@PostMapping("/solicitudes/{idSolicitud}/comentario")
+	@PutMapping("/solicitudes/{idSolicitud}/comentario")
 	public ResponseEntity<?> createComentarioValoracion(@PathVariable int idSolicitud,@RequestBody Comentario comentario){
 		int valor=comentarioService.createComentarioValoracion(idSolicitud, comentario);
 		if (valor == 0) {
