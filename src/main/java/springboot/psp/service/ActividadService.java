@@ -4,6 +4,9 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import jakarta.transaction.Transactional;
@@ -19,8 +22,17 @@ public class ActividadService {
 	@Autowired
 	private SolicitudService solicitudService;
 
-	// 1. b. Consultar las actividades disponibles: GET /activities
+	// 1. b. Consultar las actividades: GET /activities
+//  Visitante y usuario: solo las ABIERTA. Administrador: todas.
 	public List<Actividad> findDisponibles() {
+		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+		if (auth != null) {
+			for (GrantedAuthority a : auth.getAuthorities()) {
+				if (a.getAuthority().equals("ADMINISTRADOR")) {
+					return actividadRepository.findAll();
+				}
+			}
+		}
 		return actividadRepository.findByEstadoActividad(TipoEstadoActividad.ABIERTA);
 	}
 
@@ -30,9 +42,10 @@ public class ActividadService {
 	}
 
 	// 4. b. Crear una actividad: POST /activities
-	
+
 	public Actividad create(Actividad datos) {
-		// RNF: la hora de fin es posterior a la de inicio y el máximo de participantes es mayor que 0
+		// RNF: la hora de fin es posterior a la de inicio y el máximo de participantes
+		// es mayor que 0
 		if (datos.getHoraInicio() == null || datos.getHoraFinalizacion() == null
 				|| !datos.getHoraFinalizacion().isAfter(datos.getHoraInicio())
 				|| datos.getMaximosParticipantes() <= 0) {
