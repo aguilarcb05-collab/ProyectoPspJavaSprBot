@@ -1,10 +1,13 @@
 package springboot.psp.security;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -14,6 +17,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -37,6 +43,9 @@ public class SecurityConfiguration {
 	@Bean
 	SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 		http.csrf(csrf -> csrf.disable())
+		//modificacion de cors para usar con angular
+		.cors(cors -> cors.configurationSource(corsConfiguration()))
+
 				.authorizeHttpRequests(auth -> auth
 						// Rutas públicas (Aly)
 						.requestMatchers("/error").permitAll()
@@ -80,5 +89,22 @@ public class SecurityConfiguration {
 				.addFilterBefore(JWTAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
 		return http.build();
+	}
+	//Metodo Cors para usar angular y llegen las peticiones con los datos
+	@Bean
+	public CorsConfigurationSource corsConfiguration() {
+		CorsConfiguration conf = new CorsConfiguration();
+		UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+		// Permitir peticiones desde cualquier origen (frontend)
+		conf.setAllowedOriginPatterns(List.of("*"));
+		// Permitir estos métodos HTTP
+		conf.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+		// Permitir estas cabeceras en las peticiones
+		conf.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+		// Permitir enviar cookies o credenciales en las peticiones
+		conf.setAllowCredentials(true);
+		// Asociar esta configuración a todas las rutas (/**)
+		source.registerCorsConfiguration("/**", conf);
+		return source;
 	}
 }
