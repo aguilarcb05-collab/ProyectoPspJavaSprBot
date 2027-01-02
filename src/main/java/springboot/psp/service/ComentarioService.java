@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 import jakarta.transaction.Transactional;
 import springboot.psp.entity.Comentario;
@@ -48,7 +49,8 @@ public class ComentarioService {
 			return -2;
 		}
 
-		if (comentario.getValoracion() < 0 || comentario.getValoracion() > 5) {
+		if (comentario == null || !StringUtils.hasText(comentario.getContenido())
+				|| comentario.getValoracion() < 0 || comentario.getValoracion() > 5) {
 			return -3;
 		}
 
